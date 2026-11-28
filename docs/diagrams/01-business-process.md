@@ -31,19 +31,19 @@ Sources: `app/page.tsx`, `components/showcase-view.tsx`, `components/copy-endpoi
 - สองระเบียนเป็นข้อมูลตัวอย่าง ไม่ใช่รายการโปรเจกต์จริง (ของจริงอยู่ที่ portfolio-site-web); ไม่มี storage ไม่มีการแก้ไข
 - `POST /api/mcp` ตอบ status 400 กับทุก error รวมถึง method หรือ tool ที่ไม่รู้จัก และไม่มีการจัดการ notification แยก
 - ไม่มีข้อมูลผู้ใช้ถูกเก็บ ยกเว้นรายงาน error ไป Sentry เมื่อมี `NEXT_PUBLIC_SENTRY_DSN` (`beforeSend` ลบ request, user, breadcrumbs, extra, ตัด query/hash ใน URL และข้อความ error, ไม่ส่ง performance transaction); ค่านี้ตั้งบน Vercel จริงหรือไม่ [ต้องยืนยัน]
-- CI (push/PR ไป main) กับ deploy เป็นคนละเส้นทาง CI ไม่ได้ trigger deploy; การ deploy: `PRODUCT.md` (2026-10-23) ระบุว่า Git link ของ Vercel ยังชี้ repo เก่า ทำให้ push ไป main ไม่ deploy; สถานะวันนี้ [ต้องยืนยัน]
+- CI (push/PR ไป main) กับ deploy เป็นคนละเส้นทาง CI ไม่ได้ trigger deploy; การ deploy: Vercel Git link ของโปรเจกต์ `bookchaowalit-projects-showcase-frontend` ชี้ repo นี้ branch production `main` (ตรวจผ่าน Vercel API 2026-11-28) push ไป main จึง deploy; production = `354e5ef` ส่วน main HEAD `6ebd455` ล้ำหน้าเฉพาะ commit ใน `docs/`
 
 ## To-Be (ไม่มี)
 
-ไม่มี To-Be ที่เขียนไว้ ยกเว้นเรื่อง deploy ที่ `PRODUCT.md` §Live URL and deploy state ระบุว่า owner ต้องเชื่อม Vercel Git กับ repo นี้ (owner action D9) ให้ push = deploy
+ไม่มี To-Be ที่เขียนไว้ (เรื่อง deploy ที่ `PRODUCT.md` ให้ owner เชื่อม Vercel Git กับ repo นี้ (owner action D9) เสร็จแล้ว ตรวจ 2026-11-28)
 
 ## Gap
 
 | ID | As-Is → To-Be | Status | Owner | Evidence |
 |---|---|---|---|---|
-| G1 | push ไป main ไม่ deploy (Vercel Git link ชี้ repo เก่า ตาม PRODUCT.md 2026-10-23) → push = deploy | decide | owner | `PRODUCT.md` §Live URL and deploy state, owner action D9 [ต้องยืนยัน] |
+| G1 | push ไป main ไม่ deploy (Vercel Git link ชี้ repo เก่า ตาม PRODUCT.md 2026-10-23) → push = deploy | done | owner | `PRODUCT.md` §Live URL and deploy state, owner action D9; Vercel API 2026-11-28: project `bookchaowalit-projects-showcase-frontend` Git link → `bookchaowalit-website/portfolio-projects-showcase-web`, production branch `main` |
 | G2 | ไม่มี To-Be ของกระบวนการ (เช่น ใช้ข้อมูลโปรเจกต์จริงแทน placeholder) → owner กำหนด | decide | owner | ไม่มีใน `PRODUCT.md` / `specs/` |
 
 ## Open questions
 
-- Vercel Git link ถูกเชื่อมกับ repo ปัจจุบันแล้วหรือยัง และ deploy ที่ติดคิว CVE patch เสร็จหรือยัง
+- ไม่มีคำถามค้างเรื่อง deploy (production ตรงกับ commit ที่ review)
