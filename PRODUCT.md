@@ -28,7 +28,7 @@ A portfolio visitor who wants to see a calm way to present a few projects.
 ## Live URL and deploy state
 
 - Live: https://projects-showcase.bookchaowalit.com (HTTP 200 on 2026-10-23).
-- The Vercel project `bookchaowalit-projects-showcase-frontend` was last deployed to production on 2026-10-08 (CLI, commit 024414e, before the Next 16.4.2 CVE patch). The CVE patch deploy is queued with the coordinator (Vercel free-plan deploy limit hit on 2026-10-23). Its Git link names the old repository `bookchaowalit/bookchaowalit-projects-showcase-frontend`, so a push to `main` does not deploy: the L2 work stays undeployed until the owner reconnects Vercel Git to this repository (owner action D9). `NEXT_PUBLIC_SENTRY_DSN` is already set on the Vercel project (Sentry project `portfolio-projects-showcase-web`, org `personal-yu0`).
+- The Vercel project `bookchaowalit-projects-showcase-frontend` is Git-linked to this repository, production branch `main`: a push to `main` starts a production deploy. Verified 2026-11-28 via the Vercel API: production was at commit `354e5ef` (deployed via Vercel Git). CI and the Vercel deploy run separately. `NEXT_PUBLIC_SENTRY_DSN` is already set on the Vercel project (Sentry project `portfolio-projects-showcase-web`, org `personal-yu0`).
 
 ## Boundaries
 

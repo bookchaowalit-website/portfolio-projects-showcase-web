@@ -2,7 +2,7 @@
 
 Two sample project records shown as a quiet arrangement: select one to open its study, search, or show only the featured one. Placeholder data only.
 
-Live: https://projects-showcase.bookchaowalit.com (deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`).
+Live: https://projects-showcase.bookchaowalit.com (deployed by Vercel Git on push to `main`, see `PRODUCT.md`).
 
 ## What it does not do
 
