@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("next/font/google", () => ({ Geist: () => ({ variable: "geist" }), Geist_Mono: () => ({ variable: "geist-mono" }) }));
+vi.mock("next/font/google", () => ({ Space_Grotesk: () => ({ variable: "grotesk" }), Space_Mono: () => ({ variable: "mono" }) }));
 
 import Home from "@/app/page";
 import RootLayout, { metadata } from "@/app/layout";
@@ -51,7 +51,7 @@ describe("home page on the Reader shell", () => {
   });
 
   it("uses projects-showcase.bookchaowalit.com for canonical, sitemap and robots", () => {
-    expect(renderToStaticMarkup(RootLayout({ children: <p>x</p> }))).toContain('class="geist geist-mono"');
+    expect(renderToStaticMarkup(RootLayout({ children: <p>x</p> }))).toContain('class="grotesk mono"');
     expect(String(metadata.metadataBase)).toBe("https://projects-showcase.bookchaowalit.com/");
     expect(metadata.alternates?.canonical).toBe("/");
     expect(JSON.stringify(metadata.twitter)).not.toContain("A modern web application");

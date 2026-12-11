@@ -57,6 +57,8 @@ export function ShowcaseView({ projects, query, view }: { projects: ProjectRecor
               {shown.map((project) => (
                 <li key={project.id}>
                   <article className="rs-entry">
+                    {/* The specimen label repeats the record number for the eye only; the meta line says it in words. */}
+                    <p className="sc-specimen" aria-hidden="true"><span>Sample</span><b>No. {project.id.padStart(3, "0")}</b></p>
                     <h2>{project.name}</h2>
                     <p className="rs-entry-meta">{project.featured ? "Featured" : "Supporting"} · sample record {project.id}</p>
                     <p className="rs-entry-summary">{project.description}</p>
