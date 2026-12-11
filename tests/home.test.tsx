@@ -23,6 +23,14 @@ describe("home page on the Reader shell", () => {
     expect(html).toContain("get_by_id");
   });
 
+  it("makes searching the index the primary action and demotes the off-site link", async () => {
+    const html = await page();
+    expect(html).toContain('<a class="rs-button" href="#rs-search-q">Search the index</a>');
+    expect(html).toContain('<a class="rs-plain" href="https://bookchaowalit.com/">See the real projects</a>');
+    expect(html).not.toMatch(/class="rs-button"[^>]*bookchaowalit\.com/);
+    expect(html).toContain('id="rs-search-q"');
+  });
+
   it("filters to featured and by search, keeping the view in the form", async () => {
     const html = await page({ view: "featured", q: "next" });
     expect(html).toContain("Showing 1 of 2 sample records in Featured for “next”");
