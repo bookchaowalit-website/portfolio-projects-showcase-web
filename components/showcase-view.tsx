@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { EmptyState, Reader, ReaderFoot, ReaderHead, ReaderTop, ResultCount, SearchForm, Tags, TagFilter } from "@/components/reader-shell";
 import { CopyEndpoint } from "@/components/copy-endpoint";
+import { SearchJump } from "@/components/search-jump";
 import { filterProjects, type ProjectRecord, type ViewMode } from "@/lib/projects";
 
 const SOURCE = "https://github.com/bookchaowalit-website/portfolio-projects-showcase-web";
@@ -31,7 +32,8 @@ export function ShowcaseView({ projects, query, view }: { projects: ProjectRecor
           title="A small index rendered from one data file."
           lede="Every record on this page comes from data/projects.json, with search and an all / featured view. The two records are samples; the real project list lives on bookchaowalit.com."
         >
-          <a className="rs-button" href="https://bookchaowalit.com/">See the real projects</a>
+          <SearchJump targetId="rs-search-q">Search the index</SearchJump>
+          <a className="rs-plain" href="https://bookchaowalit.com/">See the real projects</a>
         </ReaderHead>
 
         <div className="rs-toolbar">
