@@ -38,6 +38,12 @@ describe("home page on the Reader shell", () => {
     expect(html).not.toContain("API Server");
   });
 
+  it("groups search, view and count before the records, so wide screens can show them side by side", async () => {
+    const html = await page();
+    expect(html).toMatch(/<div class="sc-browse"><div class="sc-filters"><div class="rs-toolbar">.*?<p class="rs-count" role="status">2 sample records<\/p><\/div><ul class="rs-list"/);
+    expect((await page({ q: "cobol" }))).toMatch(/<div class="sc-browse"><div class="sc-filters">.*?<\/div><div class="rs-empty">/);
+  });
+
   it("shows an empty state with a way back", async () => {
     const html = await page({ q: "cobol" });
     expect(html).toContain("No record matches");
