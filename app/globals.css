@@ -1,20 +1,98 @@
 @import "tailwindcss";
 @import "./reader-shell.css";
 
+/*
+ * Projects Showcase identity: a museum archive. Black on white, hard rules like catalogue drawers, Space Grotesk for
+ * names and headings, Space Mono for catalogue labels, one archival red for numbers. Signature: each record carries a
+ * numbered specimen label (No. 001) and is filed like an archive card.
+ * The Reader shell file stays byte for byte; this layer re-points its tokens and dresses its pieces.
+ *
+ * Contrast (WCAG, light / dark): --rs-fg on --rs-bg 19.8 / 17.9; --rs-muted on --rs-bg 8.9 / 9.6 and on --rs-surface
+ * 7.9 / 8.5; --rs-accent (archive red) on --rs-bg 6.5 / 8.6 and on --rs-surface 5.8 / 7.6; button text 19.8 / 17.9;
+ * --rs-field-line 5.3 / 4.6 on --rs-bg (UI needs 3:1).
+ */
+:root {
+  --rs-bg: #ffffff;
+  --rs-surface: #f2f2f2;
+  --rs-fg: #0a0a0a;
+  --rs-muted: #4a4a4a;
+  --rs-line: #0a0a0a;
+  --rs-field-line: #6b6b6b;
+  --rs-hover: rgb(0 0 0 / 6%);
+  --rs-accent: #b3261e;
+  --rs-button: #0a0a0a;
+  --rs-button-hover: #333333;
+  --rs-on-button: #ffffff;
+  --rs-focus: #b3261e;
+  --rs-tag-bg: #ffffff;
+  --rs-tag-fg: #0a0a0a;
+  --rs-code-bg: #f2f2f2;
+  --rs-code-fg: #0a0a0a;
+  --rs-quote: #b3261e;
+  --sc-rule: #0a0a0a;
+  --sc-display: var(--font-display, "Helvetica Neue"), "Helvetica Neue", Arial, sans-serif;
+  --rs-font: var(--font-display, -apple-system), -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", "Sukhumvit Set", Thonburi, sans-serif;
+  --rs-mono: var(--font-mono, ui-monospace), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --rs-bg: #0b0b0b; --rs-surface: #1a1a1a; --rs-fg: #f4f4f4; --rs-muted: #b5b5b5; --rs-line: #f4f4f4; --rs-field-line: #7a7a7a;
+    --rs-hover: rgb(255 255 255 / 8%); --rs-accent: #ff8a80; --rs-button: #f4f4f4; --rs-button-hover: #d6d6d6; --rs-on-button: #0b0b0b;
+    --rs-focus: #ff8a80; --rs-tag-bg: #0b0b0b; --rs-tag-fg: #f4f4f4; --rs-code-bg: #1a1a1a; --rs-code-fg: #f4f4f4; --rs-quote: #ff8a80;
+    --sc-rule: #f4f4f4;
+  }
+}
+
 html, body { margin: 0; background: var(--rs-bg); }
 
+/* Top bar: a catalogue header between two rules. */
+.rs .rs-top { background: var(--rs-bg); border-bottom: 3px double var(--sc-rule); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.rs .rs-brand { font-family: var(--sc-display); font-size: 18px; font-weight: 700; letter-spacing: -.01em; text-transform: uppercase; }
+.rs .rs-brand small { font-family: var(--rs-mono); font-size: 13px; text-transform: none; letter-spacing: 0; }
+.rs .rs-nav a { border-radius: 0; color: var(--rs-fg); font-family: var(--rs-mono); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.rs .rs-nav a[aria-current="page"] { text-decoration-thickness: 3px; }
+
+/* Head: a big grotesk title, the eyebrow as a boxed catalogue label. */
+.rs .rs-head { max-width: 860px; padding-bottom: 32px; border-bottom: 1px solid var(--sc-rule); }
+.rs .rs-head .rs-eyebrow { display: inline-block; margin-bottom: 18px; padding: 4px 10px; border: 1.5px solid var(--sc-rule); color: var(--rs-fg); font-family: var(--rs-mono); font-size: 13px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; }
+.rs .rs-head h1 { font-family: var(--sc-display); font-size: clamp(36px, 6vw, 68px); font-weight: 700; letter-spacing: -.035em; line-height: 1; }
+.rs .rs-lede { color: var(--rs-muted); }
+
+/* Buttons and controls: square, ruled. */
+.rs .rs-button, .rs .rs-plain, .rs .rs-chip, .rs .rs-search input { border-radius: 0; }
+.rs .rs-button { font-family: var(--rs-mono); font-weight: 700; letter-spacing: .02em; }
+.rs .rs-plain { color: var(--rs-fg); text-decoration: underline; text-underline-offset: 4px; }
+.rs .rs-search input { border: 1.5px solid var(--sc-rule); }
+.rs .rs-search-label { padding-left: 0; color: var(--rs-fg); font-family: var(--rs-mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+.rs .rs-chip { border: 1.5px solid var(--sc-rule); font-family: var(--rs-mono); font-size: 14px; }
+.rs .rs-count { color: var(--rs-muted); font-family: var(--rs-mono); font-size: 14px; }
+
+/* Signature: archive cards with a numbered specimen label. */
+.rs .rs-list[data-layout="cards"] { gap: 20px; }
+.rs .rs-list[data-layout="cards"] .rs-entry { position: relative; gap: 10px; padding: 0 0 20px; background: var(--rs-bg); border: 1.5px solid var(--sc-rule); border-radius: 0; }
+.rs .rs-entry > :not(.sc-specimen) { margin-left: 20px; margin-right: 20px; }
+.sc-specimen { order: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0; padding: 10px 20px; border-bottom: 1.5px solid var(--sc-rule); font-family: var(--rs-mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+.sc-specimen b { color: var(--rs-accent); font-family: var(--sc-display); font-size: 40px; font-weight: 700; letter-spacing: -.03em; line-height: 1; text-transform: none; }
+.rs .rs-entry h2 { font-family: var(--sc-display); font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+.rs .rs-entry-meta { color: var(--rs-muted); font-family: var(--rs-mono); font-size: 13px; letter-spacing: .04em; }
+.rs .rs-tag { min-height: 28px; border: 1px solid var(--sc-rule); border-radius: 0; font-family: var(--rs-mono); font-size: 13px; }
+.rs .rs-empty { border: 1.5px dashed var(--sc-rule); border-radius: 0; background: var(--rs-bg); }
+
 /* The MCP note under the index. */
-.sc-mcp { max-width: var(--rs-measure); margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--rs-line); font-size: 16px; line-height: 1.6; }
-.sc-mcp h2 { margin: 0 0 8px; font-size: 22px; font-weight: 700; }
+.sc-mcp { max-width: var(--rs-measure); margin-top: 40px; padding-top: 24px; border-top: 3px double var(--sc-rule); font-size: 16px; line-height: 1.6; }
+.sc-mcp h2 { margin: 0 0 8px; font-family: var(--sc-display); font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
 .sc-mcp p { margin: 0 0 12px; }
 .sc-mcp ul { margin: 0 0 12px; padding-left: 20px; }
 .sc-mcp li { margin: 6px 0; }
-.sc-mcp code { padding: 1px 6px; border-radius: 6px; background: var(--rs-code-bg); color: var(--rs-code-fg); font-family: var(--rs-mono); font-size: .9em; }
+.sc-mcp code { padding: 1px 6px; border-radius: 0; background: var(--rs-code-bg); color: var(--rs-code-fg); font-family: var(--rs-mono); font-size: .9em; }
 .rs-toolbar + .rs-count { margin-top: 16px; }
 .sc-copy-status { flex-basis: 100%; margin: 0; color: var(--rs-muted); font-size: 15px; overflow-wrap: anywhere; }
 /* Empty: visually hidden but kept in the accessibility tree, so the live region exists before the first copy. */
 .sc-copy-status:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sc-copy-url { user-select: all; }
+
+/* Footer between rules. */
+.rs .rs-foot { border-top: 3px double var(--sc-rule); font-family: var(--rs-mono); font-size: 13px; }
 
 /* Search, view and count, then the records: close together on phones. */
 .sc-browse { display: grid; gap: 24px; }
@@ -22,8 +100,11 @@ html, body { margin: 0; background: var(--rs-bg); }
    per row, so the right side of a 1440px screen is not left empty. The MCP note splits into two columns too. */
 @media (min-width: 1024px) {
   .sc-browse { grid-template-columns: 340px minmax(0, 1fr); align-items: start; gap: 40px; }
-  .sc-filters { position: sticky; top: 76px; }
+  .sc-filters { position: sticky; top: 76px; padding: 20px; border: 1.5px solid var(--sc-rule); background: var(--rs-surface); }
   .sc-browse .rs-search label { flex: 1 1 0; max-width: none; }
   .sc-browse .rs-list[data-layout="cards"] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
   .sc-mcp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; max-width: none; }
+}
+@media (forced-colors: active) {
+  .sc-specimen { border-color: CanvasText; }
 }
