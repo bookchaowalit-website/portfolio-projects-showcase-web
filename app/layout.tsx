@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Space_Mono } from "next/font/google";
+import { display, mono, preloadFonts } from "./fonts";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 import { socialCard } from "../lib/social-card";
-
-// Font variables sit on <html>: the tokens live on :root and read them from there (see app/globals.css).
-// Space Grotesk for names and reading, Space Mono for the catalogue labels.
-const display = Space_Grotesk({ variable: "--font-display", subsets: ["latin"] });
-const mono = Space_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "700"] });
 
 const DESCRIPTION = "A small searchable index rendered from one JSON file, with an all / featured view and a read-only MCP route. The records are samples.";
 
@@ -26,6 +21,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  preloadFonts(display, mono);
   return (
     <html lang="en" className={`${display.variable} ${mono.variable}`}>
       <body>{children}</body>
