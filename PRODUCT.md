@@ -5,7 +5,7 @@
 
 ## What it is
 
-A client-only showcase of two generic sample project records (data/projects.json: "Portfolio Site" and "API Server") arranged as an ikebana-style composition, with search, an All/Featured view and one open study.
+A client-only showcase of two generic sample project records (data/projects.json: "Portfolio Site" and "API Server") shown as cards, with search and an All/Featured view.
 
 ## Who it is for
 
@@ -13,8 +13,8 @@ A portfolio visitor who wants to see a calm way to present a few projects.
 
 ## What works today
 
-1. Select a stem to open its study (image, description, technologies).
-2. Search name, description or technology; switch between All and Featured. If a filter hides the open study, the first visible one opens, and nothing opens when nothing matches.
+1. Read each record as a card: name, featured or supporting, description, technologies.
+2. Search name, description or technology; switch between All and Featured. When nothing matches, the page says so and offers a way back to all records.
 3. Copy the `/api/mcp` endpoint URL.
 4. `/api/mcp` answers JSON-RPC with `get_all`, `get_by_id` and `search` over the same two records (the three tools the page lists), plus a GET catalog; unknown tools and methods get JSON-RPC errors.
 5. Front-end and server errors go to Sentry (errors only, personal data stripped) when `NEXT_PUBLIC_SENTRY_DSN` is set.
