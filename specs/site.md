@@ -92,7 +92,7 @@ Tests in `e2e/` run in a browser; `npm test` starts them through `tests/browser-
 - **Checked by:**
   - `e2e/showcase.e2e.ts`: "security headers, a real 404 page, the old list redirect, sitemap and robots"
 
-### AC-11 Error reports carry no request or user data
+### AC-11 Request and user fields are removed from error reports
 
 - **Given / when:** The page or the server fails.
 - **Then:** With no Sentry address, reporting is switched off. With one: User, request data, breadcrumbs and extra context are removed from each error, and query strings of addresses in its text are cut. Free text is not searched for personal data. The SDK's own session and delivery reports do not pass this filter. Errors raised inside the SDK itself skip it too. Local variables in exception stack frames are also removed.

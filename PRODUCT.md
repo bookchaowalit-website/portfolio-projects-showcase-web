@@ -5,7 +5,7 @@
 
 ## What it is
 
-A client-only showcase of two generic sample project records (data/projects.json: "Portfolio Site" and "API Server") shown as cards, with search and an All/Featured view.
+A showcase of two generic sample project records (data/projects.json: "Portfolio Site" and "API Server") shown as cards, with search and an All/Featured view.
 
 ## Who it is for
 
@@ -17,7 +17,7 @@ A portfolio visitor who wants to see a calm way to present a few projects.
 2. Search name, description or technology; switch between All and Featured. When nothing matches, the page says so and offers a way back to all records.
 3. Copy the `/api/mcp` endpoint URL.
 4. `/api/mcp` answers JSON-RPC with `get_all`, `get_by_id` and `search` over the same two records (the three tools the page lists), plus a GET catalog; unknown tools and methods get JSON-RPC errors.
-5. Front-end and server errors go to Sentry (errors only, personal data stripped) when `NEXT_PUBLIC_SENTRY_DSN` is set.
+5. Front-end and server errors go to Sentry (no tracing; user and request fields are removed, free text is not searched) when `NEXT_PUBLIC_SENTRY_DSN` is set.
 
 ## What does not work (and must not be claimed)
 
