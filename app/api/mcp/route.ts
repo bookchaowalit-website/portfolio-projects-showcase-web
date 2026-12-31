@@ -52,7 +52,7 @@ export async function POST(request: Request) {
         result = { tools: TOOLS };
         break;
       case "tools/call":
-        result = callTool(body.params?.name, body.params?.arguments);
+        result = callTool(body.params?.name, body.params?.arguments ?? {});
         break;
       default:
         throw new RpcError(-32601, `Unknown method: ${String(body.method)}`);
